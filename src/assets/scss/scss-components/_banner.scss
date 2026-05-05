@@ -1,0 +1,272 @@
+@use "../generals/mixins" as *;
+
+.banner {
+  position: relative;
+  padding-top: 150px;
+  width: 100%;
+  height: 100vh;
+  z-index: 11;
+  &__wrap {
+    width: 100%;
+    @include d-flex(unset, unset, 0, unset);
+    @include media(770) {
+      padding: 0 30px;
+    }
+    @include media(500) {
+      padding: 0;
+    }
+  }
+  &-title {
+    color: white;
+    font-family: var(--second-family);
+    font-weight: 400;
+    font-size: 80px;
+    line-height: 170%;
+    max-width: 1000px;
+    text-transform: capitalize;
+    margin-left: 170px;
+    position: relative;
+    z-index: 11;
+    animation-name: bannertitle;
+    animation-timing-function: 3s;
+    animation-duration: 3s;
+    @include media(1286) {
+      font-size: 60px;
+      max-width: 720px;
+    }
+    @include media(1000) {
+      max-width: 80%;
+      margin-left: 50px;
+      padding-top: 40px;
+    }
+    @include media(850) {
+      max-width: 100%;
+    }
+    @include media(770) {
+      width: 100%;
+      max-width: 100%;
+      font-size: 48px;
+
+      margin: 0;
+      padding-top: 60px;
+    }
+    @include media(576) {
+      padding-top: 100px;
+      font-size: 40px;
+    }
+    @include media(400) {
+      font-size: 36px;
+    }
+
+    @keyframes bannertitle {
+      0% {
+        opacity: 0;
+        left: -60px;
+      }
+      100% {
+        opacity: 1;
+        left: 0;
+      }
+    }
+    span {
+      color: #7e7e7e;
+    }
+  }
+  &__strap1 {
+    @include d-flex(center, center, 120, unset);
+    width: 1859px;
+    height: 75px;
+    background: #212121;
+    position: absolute;
+    transform: rotate(-12deg);
+    bottom: 160px;
+    left: -40px;
+    transition: all 0.5s ease-in-out;
+    z-index: 1;
+    @include media(770) {
+      height: 50px;
+      transform: rotate(-25deg);
+      bottom: 220px;
+      left: -420px;
+    }
+    @include media(500) {
+      height: 40px;
+      bottom: 240px;
+    }
+    &-content {
+      width: max-content;
+      display: flex;
+      gap: 40px;
+      animation: marqee 10s linear infinite;
+      @include media(500) {
+        gap: 10px;
+      }
+      @keyframes marqee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-40%);
+        }
+      }
+    }
+    &-title {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      font-family: var(--font-family);
+      font-weight: 400;
+      font-size: 32px;
+      color: #ffffff;
+      text-transform: uppercase;
+      white-space: nowrap;
+      @include media(1145) {
+        font-size: 28px;
+      }
+      @include media(770) {
+        font-size: 24px;
+      }
+      @include media(500) {
+        font-size: 16px;
+        gap: 35px;
+      }
+      & .circle {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        background-color: #f39c12;
+        border-radius: 50%;
+        @include media(770) {
+          width: 10px;
+          height: 10px;
+        }
+      }
+    }
+  }
+  &__strap2 {
+    width: 1059px;
+    height: 75px;
+    background: #ffffff;
+    position: absolute;
+    transform: rotate(48deg);
+    right: -30vh;
+    z-index: 0;
+    overflow: hidden;
+    @include d-flex(center, center, 0, unset);
+    @include media(1145) {
+      right: -40vh;
+    }
+    @include media(850) {
+      right: -50vh;
+    }
+    @include media(770) {
+      display: none;
+    }
+    &-content {
+      width: max-content;
+      display: flex;
+      gap: 40px;
+      animation: marqee 10s linear infinite;
+      @keyframes marqee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-40%);
+        }
+      }
+    }
+    &-title {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      font-family: var(--font-family);
+      font-weight: 400;
+      font-size: 32px;
+      color: #212121;
+      text-transform: uppercase;
+      white-space: nowrap;
+      @include media(1145) {
+        font-size: 28px;
+      }
+      @include media(770) {
+        font-size: 24px;
+      }
+      & .circle {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        background-color: #f39c12;
+        border-radius: 50%;
+        @include media(770) {
+          width: 10px;
+          height: 10px;
+        }
+      }
+    }
+  }
+  &__bg-title {
+    position: absolute;
+    font-family: var(--second-family);
+    font-size: 404px;
+    line-height: 170%;
+    text-shadow: 0px 0px 1px rgba(255, 255, 255, 1);
+    color: #000000;
+    font-weight: 700;
+    top: 30px;
+    left: 200px;
+    z-index: 0;
+    animation-name: bgtitle;
+    animation-duration: 3s;
+    @include media(950) {
+      font-size: 350px;
+    }
+    @include media(770) {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    @keyframes bgtitle {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+  }
+  &__bg-circle {
+    position: absolute;
+    z-index: 12;
+    @include d-flex(center, center, 0, unset);
+    top: 12%;
+    width: 140px;
+    height: 140px;
+    @include media(1000) {
+      width: 100px;
+      height: 100px;
+    }
+    @include media(770) {
+      display: none;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 100%;
+      animation: bannercircle 10s linear infinite reverse;
+
+      @keyframes bannercircle {
+        from {
+          transform: rotate(-720deg);
+        }
+        to {
+          transform: rotate(0deg);
+        }
+      }
+    }
+  }
+}

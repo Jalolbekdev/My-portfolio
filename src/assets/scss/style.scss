@@ -1,0 +1,15 @@
+// Generals Pages
+@use "./generals/normailze";
+@use "./generals/mixins";
+@use "./generals/variables";
+//Components Pages
+@use "./scss-components/about";
+@use "./scss-components/banner";
+@use "./scss-components/header";
+@use "./scss-components/loader";
+@use "./scss-components/fixedtext";
+@use "./scss-components/mouseFollower";
+@use "./scss-components/services";
+@use "./scss-components/partfolio";
+@use "./scss-components/notfound";
+

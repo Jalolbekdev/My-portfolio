@@ -1,0 +1,229 @@
+@use "../generals/mixins" as *;
+
+.header {
+  position: fixed;
+  z-index: 21;
+  width: 100%;
+  animation-name: headerAnimation;
+  animation-duration: 2s;
+  animation-timing-function: 0.3s;
+  @keyframes headerAnimation {
+    0% {
+      top: -100%;
+    }
+    100% {
+      top: 0;
+    }
+  }
+  &__wrap {
+    @include d-flex(center, space-between, 0, unset);
+    padding-top: 10px;
+    @include media(768) {
+      padding-top: 10px;
+    }
+    @include media(500) {
+      padding-top: 30px;
+    }
+  }
+  &__languages {
+    @include d-flex(center, center, 35, unset);
+    position: relative;
+    @include media(1000) {
+      display: none;
+    }
+    &::after {
+      position: absolute;
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: orange;
+      border-radius: 100%;
+      @include media(768) {
+        width: 8px;
+        height: 8px;
+      }
+    }
+    &-title {
+      color: white;
+      font-family: var(--second-family);
+      text-transform: uppercase;
+      cursor: pointer;
+      &.active{
+        color: orange;
+      }
+      @include media(1280) {
+        font-size: 16px;
+      }
+      @include media(768) {
+        font-size: 14px;
+      }
+      @include media(450) {
+        font-size: 12px;
+      }
+    }
+    &-item{
+      position: absolute;
+      color: white;
+      font-family: var(--second-family);
+      text-transform: uppercase;
+      cursor: pointer;
+      left: 30px;
+      top: 20px;
+      padding: 4px;
+      background: #000;
+      border-radius: 4px;
+      &:nth-child(1){
+        left: 60px;
+        @include media(770){
+          left: 40px;
+        }
+      }
+      &.active{
+        text-decoration: underline orange;
+      }
+      @include media(770){
+        font-size: 12px;
+        left: 10px;
+      }
+    }
+  }
+  
+  &__logo {
+    font-family: var(--second-family);
+    font-size: 50px;
+    color: white;
+    position: relative;
+    z-index: 1;
+    @include media(1280) {
+      font-size: 40px;
+    }
+    @include media(950) {
+      font-size: 32px;
+    }
+
+    @include media(500) {
+      font-size: 30px;
+    }
+    @include media(400) {
+      font-size: 20px;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 20%;
+      height: 20%;
+      bottom: 25px;
+      right: 25px;
+      transform: rotate(30deg);
+      background-color: orange;
+      transition: all 0.3s ease-in-out;
+      @include media(1280) {
+        bottom: 20px;
+      }
+      @include media(950) {
+        bottom: 15px;
+        right: 15px;
+      }
+    }
+  }
+  &__logo:hover::after {
+    transform: rotate(0) scale(2);
+    bottom: 27px;
+    @include media(950) {
+      bottom: 18px;
+    }
+    @include media(400) {
+      bottom: 10px;
+    }
+  }
+  &__right {
+    @include d-flex(center, center, 80, unset);
+    @include media(768) {
+      gap: 20px;
+    }
+  }
+  &__search {
+    position: relative;
+    @include media(1000) {
+      display: none;
+    }
+    &::after {
+      position: absolute;
+      content: "";
+      width: 1px;
+      height: 100%;
+      background-color: white;
+      right: -200%;
+      top: 0;
+      @include media(768) {
+        right: -60%;
+        background-color: rgba(245, 245, 245, 0.384);
+      }
+    }
+  }
+  &__menu {
+    @include d-flex(center, center, 20, unset);
+    position: relative;
+    z-index: 112;
+    transition: all .3s ease-in-out;
+   
+    &-btn{
+      cursor: pointer;
+    }
+    &-title {
+      font-family: var(--second-family);
+      color: white;
+      cursor: pointer;
+      z-index: 111;
+      @include media(1280) {
+        font-size: 16px;
+      }
+
+      @include media(450) {
+        font-size: 12px;
+      }
+    }
+    &-nav-item {
+      width: 100%;
+      @include d-flex(center, center, 0, unset);
+      font-size: 44px;
+      text-transform: uppercase;
+      font-family: var(--second-family);
+      padding: 20px;
+      border-top: 1px solid black;
+      overflow: hidden;
+      @include media(770){
+        font-size: 36px;
+      }
+      @include media(500){
+        font-size: 30px;
+      }
+     &:hover{
+      transition: all .3s ease-in-out;
+      transform: translate(10px);
+      font-weight: 900;
+     }
+      &:nth-last-child(1) {
+        border-bottom: 1px solid black;
+      }
+    }
+  }
+  &__menu-hidden {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    background: orange;
+    left: 0;
+    top: 0;
+    z-index: 111;
+    @include d-flex(center, center, 0, column);
+    transition: all .3s ease-in-out;
+    transform: translateY(-100%);
+    &.hidden{
+      transition: all .3s ease-in-out;
+      transform: translateY(0%);
+    }
+  }
+}

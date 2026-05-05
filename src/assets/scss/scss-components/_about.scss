@@ -1,0 +1,274 @@
+@use "../generals/mixins" as *;
+
+.about {
+  @include d-flex(center, unset, 0, column);
+  position: relative;
+  height: 100%;
+  width: 100%;
+  background: #000;
+  margin-top: 140px;
+  &__wrap {
+    @include media(1000) {
+      @include d-flex(unset, unset, 16, column);
+      padding-top: 100px;
+    }
+    @include media(950) {
+      padding-top: 70px;
+    }
+    @include media(770) {
+      gap: 48px;
+    }
+    @include media(600) {
+      padding-top: 80px;
+    }
+    @include media(500) {
+      padding-top: 60px;
+    }
+  }
+  &-title {
+    color: white;
+    font-family: var(--second-family);
+    font-weight: 400;
+    font-size: 64px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #fff;
+    position: relative;
+    display: block;
+    animation-name: title;
+    animation-duration: 2.2s; 
+    animation-timing-function: linear;
+    @keyframes title {
+        0%{
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        25%{
+          opacity: 0;
+        }
+        50%{
+          opacity: 0;
+        }
+    }
+    @include media(1200) {
+      font-size: 60px;
+    }
+    @include media(1000) {
+      font-size: 50px;
+      margin-left: 110px;
+    }
+    @include media(770) {
+      margin: 0;
+      font-size: 25px;
+    }
+    &::after {
+      position: absolute;
+      content: "";
+      width: 10%;
+      height: 2px;
+      background: white;
+      bottom: 0;
+      left: 0;
+      @include media(1200) {
+        height: 1px;
+      }
+    }
+  }
+  &__content {
+    @include d-flex(unset, end, 60, unset);
+    padding-left: 140px;
+    @include media(1000) {
+      padding-left: 110px;
+    }
+    @include media(770) {
+      padding: 0;
+    }
+    &-main {
+      @include d-flex(unset, unset, 12, column);
+      @include media(770) {
+        gap: 16px;
+      }
+    }
+    &-auther {
+      font-size: 400px;
+      line-height: 1;
+      -webkit-text-stroke: 1px #c6c0c0;
+      color: transparent;
+      font-family: var(--second-family);
+      z-index: 1;
+      transition:
+        background-position 0.5s ease,
+        -webkit-text-stroke 0.5s ease;
+      background: linear-gradient(to right, white 50%, transparent 50%);
+      background-size: 200% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation-name: outhertitle;
+      animation-duration: 2.2s;
+      @keyframes outhertitle {
+        0%{
+          opacity: 0;
+          transform: translateY(100px);
+        }
+        25%{
+          opacity: 0;
+        }
+        50%{
+          opacity: 0;
+        }
+      }
+      &:hover {
+        background-position: 0 0;
+        -webkit-text-stroke: 1px white;
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+
+      @include media(1000) {
+        position: absolute;
+        background: transparent;
+        background-size: 0;
+        background-position: 0;
+        -webkit-background-clip: unset;
+        background-clip: unset;
+        &:hover {
+          -webkit-background-clip: unset;
+          background-clip: unset;
+        }
+      }
+      @include media(770) {
+        right: 100px;
+      }
+      @include media(600) {
+        font-size: 300px;
+        top: 220px;
+      }
+    }
+
+    &-title {
+      font-family: var(--second-family);
+      font-weight: 400;
+      font-size: 40px;
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #fff;
+      padding-top: 80px;
+      animation-name: maintitle;
+      animation-duration: 2.2s;
+    @keyframes maintitle {
+      0%{
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      25%{
+          opacity: 0;
+        }
+        50%{
+          opacity: 0;
+        }
+    }
+      @include media(1286) {
+        font-size: 36px;
+      }
+      @include media(1000) {
+        padding: 0;
+      }
+      @include media(770) {
+        font-size: 25px;
+      }
+    }
+    &-subtitle {
+      font-family: var(--second-family);
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 190%;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #fff;
+      max-width: 900px;
+      animation-name: subtitle;
+      animation-duration: 2.2s;
+      @keyframes subtitle {
+        0%{
+          opacity: 0;
+          transform: translateY(60px);
+        }
+        25%{
+          opacity: 0;
+        }
+        50%{
+          opacity: 0;
+        }
+      }
+      @include media(1286) {
+        font-size: 16px;
+      }
+
+      & .box {
+        display: inline-block;
+        width: 20px;
+        height: 10px;
+        transform: skew(-44deg) rotate(-10deg);
+        background-color: orange;
+      }
+    }
+    &-btn {
+      color: #fff;
+      font-family: var(--font-family);
+      font-size: 20px;
+      margin-top: 20px;
+      position: relative;
+      display: inline;
+      cursor: pointer;
+      max-width: 100px;
+      min-width: 100px;
+      transition: all 0.2s ease;
+      animation-name: btn;
+      animation-duration: 2.5s;
+      @keyframes btn {
+        0%{
+          opacity: 0;
+          transform: translateY(160px);
+        }
+        25%{
+          opacity: 0;
+        }
+        50%{
+          opacity: 0;
+        }
+      }
+      @include media(1286) {
+        font-size: 16px;
+        min-width: 80px;
+        max-width: 80px;
+      }
+      span {
+        position: relative;
+        z-index: 2;
+      }
+      &::after {
+        position: absolute;
+        content: "";
+        width: 30%;
+        height: 50%;
+        background-color: orange;
+        transform: rotate(-15deg);
+        left: 20px;
+        bottom: 5px;
+        transition: all 0.3s ease-in-out;
+      }
+      &:hover::after {
+        transform: rotate(0);
+        width: 100%;
+        height: 100%;
+        left: 0;
+        bottom: 0;
+      }
+      &:active {
+        scale: 0.9;
+      }
+    }
+  }
+}
