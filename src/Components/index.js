@@ -3,4 +3,5 @@ import Banner from "./Banner";
 import FixedTexts from "./FixedTexts";
 import NotFound from "../Pages/NotFoundPage";
 import MouseFollower from "./MouseFollower";
-export { MouseFollower, NotFound, Header, Banner, FixedTexts };
+import ScrollIndicator from "./ScrollIndicator";
+export { MouseFollower, NotFound, Header, Banner, FixedTexts, ScrollIndicator };

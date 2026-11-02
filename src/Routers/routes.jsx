@@ -12,7 +12,7 @@ export const routes = [
     element: <HomePage />,
   },
   {
-    path: "/HOME",
+    path: "/home",
     element: <HomePage />,
   },
   {
@@ -20,14 +20,13 @@ export const routes = [
     element: <AboutPage />,
   },
   {
-    path: "/Services",
+    path: "/services",
     element: <ServicesPage />,
   },
   {
-    path: "/Portfolio",
+    path: "/portfolio",
     element: <PartfolioPage />,
   },
-
   {
     path: "*",
     element: <NotFoundPage />,

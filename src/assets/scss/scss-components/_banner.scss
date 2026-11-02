@@ -2,26 +2,30 @@
 
 .banner {
   position: relative;
-  padding-top: 150px;
+  padding-top: 130px;
   width: 100%;
-  height: 100vh;
-  z-index: 11;
+  min-height: 100vh;
+  z-index: 2;
+
   &__wrap {
     width: 100%;
     @include d-flex(unset, unset, 0, unset);
+
     @include media(770) {
       padding: 0 30px;
     }
+
     @include media(500) {
       padding: 0;
     }
   }
+
   &-title {
     color: white;
     font-family: var(--second-family);
     font-weight: 400;
     font-size: 80px;
-    line-height: 170%;
+    line-height: 140%;
     max-width: 1000px;
     text-transform: capitalize;
     margin-left: 170px;
@@ -30,32 +34,49 @@
     animation-name: bannertitle;
     animation-timing-function: 3s;
     animation-duration: 3s;
+
+    // Oq lenta orqasidan o'tganda ham matn tiniq ko'rinishi uchun kuchli qora text-shadow va kontrast
+    text-shadow:
+      0 0 10px rgba(0, 0, 0, 1),
+      0 0 20px rgba(0, 0, 0, 0.95),
+      0 4px 15px rgba(0, 0, 0, 0.95),
+      -1.5px -1.5px 0 rgba(0, 0, 0, 0.9),
+      1.5px -1.5px 0 rgba(0, 0, 0, 0.9),
+      -1.5px 1.5px 0 rgba(0, 0, 0, 0.9),
+      1.5px 1.5px 0 rgba(0, 0, 0, 0.9);
+
     @include media(1286) {
       font-size: 60px;
       max-width: 720px;
     }
+
     @include media(1000) {
-      max-width: 80%;
-      margin-left: 50px;
-      padding-top: 40px;
+      max-width: 85%;
+      margin-left: 40px;
+      padding-top: 30px;
+      font-size: 52px;
     }
+
     @include media(850) {
       max-width: 100%;
     }
+
     @include media(770) {
       width: 100%;
       max-width: 100%;
-      font-size: 48px;
-
+      font-size: 42px;
+      line-height: 130%;
       margin: 0;
-      padding-top: 60px;
+      padding-top: 25px;
     }
+
     @include media(576) {
-      padding-top: 100px;
-      font-size: 40px;
+      padding-top: 20px;
+      font-size: 34px;
     }
+
     @include media(400) {
-      font-size: 36px;
+      font-size: 28px;
     }
 
     @keyframes bannertitle {
@@ -63,152 +84,226 @@
         opacity: 0;
         left: -60px;
       }
+
       100% {
         opacity: 1;
         left: 0;
       }
     }
+
     span {
-      color: #7e7e7e;
+      color: #b0b0b0;
+      text-shadow:
+        0 0 10px rgba(0, 0, 0, 1),
+        0 0 20px rgba(0, 0, 0, 0.95),
+        0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    &__highlight {
+      color: transparent !important;
+      -webkit-text-stroke: 1.5px orange;
+      font-weight: 700;
+      text-shadow: none !important;
+      letter-spacing: 1px;
+      display: inline-block;
+      transition: all 0.3s ease;
+
+      @include media(770) {
+        -webkit-text-stroke: 1px orange;
+      }
     }
   }
-  &__strap1 {
-    @include d-flex(center, center, 120, unset);
-    width: 1859px;
-    height: 75px;
-    background: #212121;
+
+  // Zamonaviy, uzluksiz va cheksiz aylanuvchi ikkita lenta (Marquee Straps)
+  &__strap {
     position: absolute;
-    transform: rotate(-12deg);
-    bottom: 160px;
-    left: -40px;
-    transition: all 0.5s ease-in-out;
-    z-index: 1;
-    @include media(770) {
-      height: 50px;
-      transform: rotate(-25deg);
-      bottom: 220px;
-      left: -420px;
+    width: 150vw;
+    left: -25vw;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    user-select: none;
+    pointer-events: none;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+
+    @include media(1145) {
+      height: 64px;
     }
+
+    @include media(770) {
+      height: 48px;
+      width: 170vw;
+      left: -35vw;
+    }
+
     @include media(500) {
       height: 40px;
-      bottom: 240px;
     }
-    &-content {
-      width: max-content;
-      display: flex;
-      gap: 40px;
-      animation: marqee 10s linear infinite;
-      @include media(500) {
-        gap: 10px;
-      }
-      @keyframes marqee {
-        0% {
-          transform: translateX(0);
-        }
-        100% {
-          transform: translateX(-40%);
-        }
-      }
-    }
-    &-title {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      gap: 60px;
-      font-family: var(--font-family);
-      font-weight: 400;
-      font-size: 32px;
-      color: #ffffff;
-      text-transform: uppercase;
-      white-space: nowrap;
-      @include media(1145) {
-        font-size: 28px;
-      }
+
+    // 1-lenta (Qora fon, olovrang chiziq, chapga harakat)
+    &--1 {
+      bottom: 75px;
+      transform: rotate(-5deg);
+      background: #141414;
+      border-top: 1px solid rgba(243, 156, 18, 0.5);
+      border-bottom: 1px solid rgba(243, 156, 18, 0.5);
+      z-index: 2;
+
       @include media(770) {
-        font-size: 24px;
+        bottom: 50px;
+        transform: rotate(-4deg);
       }
+
       @include media(500) {
-        font-size: 16px;
-        gap: 35px;
+        bottom: 42px;
+        transform: rotate(-3deg);
       }
-      & .circle {
-        display: inline-block;
-        width: 14px;
-        height: 14px;
-        background-color: #f39c12;
-        border-radius: 50%;
-        @include media(770) {
-          width: 10px;
-          height: 10px;
-        }
+
+      .banner__strap-text {
+        color: #ffffff !important;
+      }
+    }
+
+    // 2-lenta (Oq fon, to'q matn, o'ngga harakat, 1-lentani kesib o'tadi)
+    &--2 {
+      bottom: 135px;
+      transform: rotate(6deg);
+      background: #ffffff;
+      border-top: 1px solid rgba(0, 0, 0, 0.15);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+      z-index: 3;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+
+      @include media(770) {
+        bottom: 95px;
+        transform: rotate(5deg);
+      }
+
+      @include media(500) {
+        bottom: 82px;
+        transform: rotate(4deg);
+      }
+
+      .banner__strap-text {
+        color: #111111 !important;
+        font-weight: 700;
+      }
+    }
+
+    &-track {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      width: max-content;
+      will-change: transform;
+
+      &--left {
+        animation: marqueeScrollLeft 26s linear infinite;
+      }
+
+      &--right {
+        animation: marqueeScrollRight 28s linear infinite;
+      }
+    }
+
+    &-group {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      gap: 50px;
+      padding-right: 50px;
+
+      @include media(770) {
+        gap: 30px;
+        padding-right: 30px;
+      }
+
+      @include media(500) {
+        gap: 20px;
+        padding-right: 20px;
+      }
+    }
+
+    &-item {
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+      gap: 35px;
+      white-space: nowrap;
+
+      @include media(770) {
+        gap: 20px;
+      }
+
+      @include media(500) {
+        gap: 15px;
+      }
+    }
+
+    &-text {
+      display: inline-block;
+      font-family: var(--font-family);
+      font-size: 26px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      line-height: 1;
+      vertical-align: middle;
+
+      @include media(1145) {
+        font-size: 22px;
+      }
+
+      @include media(770) {
+        font-size: 17px;
+      }
+
+      @include media(500) {
+        font-size: 14px;
+      }
+    }
+
+    &-circle {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      background-color: #f39c12;
+      border-radius: 50%;
+      flex-shrink: 0;
+
+      @include media(770) {
+        width: 8px;
+        height: 8px;
+      }
+
+      @include media(500) {
+        width: 6px;
+        height: 6px;
       }
     }
   }
-  &__strap2 {
-    width: 1059px;
-    height: 75px;
-    background: #ffffff;
-    position: absolute;
-    transform: rotate(48deg);
-    right: -30vh;
-    z-index: 0;
-    overflow: hidden;
-    @include d-flex(center, center, 0, unset);
-    @include media(1145) {
-      right: -40vh;
+
+  @keyframes marqueeScrollLeft {
+    0% {
+      transform: translateX(0);
     }
-    @include media(850) {
-      right: -50vh;
-    }
-    @include media(770) {
-      display: none;
-    }
-    &-content {
-      width: max-content;
-      display: flex;
-      gap: 40px;
-      animation: marqee 10s linear infinite;
-      @keyframes marqee {
-        0% {
-          transform: translateX(0);
-        }
-        100% {
-          transform: translateX(-40%);
-        }
-      }
-    }
-    &-title {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      gap: 60px;
-      font-family: var(--font-family);
-      font-weight: 400;
-      font-size: 32px;
-      color: #212121;
-      text-transform: uppercase;
-      white-space: nowrap;
-      @include media(1145) {
-        font-size: 28px;
-      }
-      @include media(770) {
-        font-size: 24px;
-      }
-      & .circle {
-        display: inline-block;
-        width: 14px;
-        height: 14px;
-        background-color: #f39c12;
-        border-radius: 50%;
-        @include media(770) {
-          width: 10px;
-          height: 10px;
-        }
-      }
+
+    100% {
+      transform: translateX(-50%);
     }
   }
+
+  @keyframes marqueeScrollRight {
+    0% {
+      transform: translateX(-50%);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+
   &__bg-title {
     position: absolute;
     font-family: var(--second-family);
@@ -222,22 +317,27 @@
     z-index: 0;
     animation-name: bgtitle;
     animation-duration: 3s;
+
     @include media(950) {
       font-size: 350px;
     }
+
     @include media(770) {
       left: 50%;
       transform: translateX(-50%);
     }
+
     @keyframes bgtitle {
       0% {
         opacity: 0;
       }
+
       100% {
         opacity: 1;
       }
     }
   }
+
   &__bg-circle {
     position: absolute;
     z-index: 12;
@@ -245,13 +345,16 @@
     top: 12%;
     width: 140px;
     height: 140px;
+
     @include media(1000) {
       width: 100px;
       height: 100px;
     }
+
     @include media(770) {
       display: none;
     }
+
     img {
       width: 100%;
       height: 100%;
@@ -263,6 +366,7 @@
         from {
           transform: rotate(-720deg);
         }
+
         to {
           transform: rotate(0deg);
         }

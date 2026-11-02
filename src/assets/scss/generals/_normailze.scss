@@ -7,6 +7,7 @@
   margin: 0;
   box-sizing: border-box;
 }
+
 html,
 body #root {
   width: 100%;
@@ -14,27 +15,35 @@ body #root {
   scroll-behavior: smooth;
 }
 
+body {
+  overflow-x: hidden;
+  background: #000;
+}
+
 #root {
   background: #000;
   position: relative;
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 :root {
   --font-family: "Roboto", sans-serif;
   --second-family: "Poppins", sans-serif;
 }
+
 .container {
   margin: 0 auto;
   max-width: 1750px;
   padding: 0 20px;
 }
-a{
+
+a {
   text-decoration: none;
   color: inherit;
 }
-button{
+
+button {
   background: transparent;
   border: none;
 }

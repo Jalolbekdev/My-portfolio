@@ -1,13 +1,17 @@
-import { createContext, useState } from "react";
+import { useState } from "react";
+import { LangContext } from "./LangContext.js";
 
-export const LangContext = createContext(null);
+export { LangContext };
 
 export function LangProvider({ children }) {
-  const [lang, setLang] = useState(localStorage.getItem("lang") || "UZ");
+  const initialLang = (localStorage.getItem("lang") || "UZ").toUpperCase();
+  const [lang, setLang] = useState(initialLang === "EN" ? "EN" : "UZ");
 
   const setLanguage = (value) => {
-    localStorage.setItem("lang", value);
-    setLang(value);
+    const formatted = (value || "UZ").toUpperCase();
+    const targetLang = formatted === "EN" ? "EN" : "UZ";
+    localStorage.setItem("lang", targetLang);
+    setLang(targetLang);
   };
 
   return (

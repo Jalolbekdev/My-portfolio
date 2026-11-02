@@ -2,18 +2,22 @@ export const HeaderNavItem = [
   {
     id: 1,
     title: "Home",
+    path: "/",
   },
   {
     id: 2,
     title: "About",
+    path: "/about",
   },
   {
     id: 3,
     title: "Services",
+    path: "/services",
   },
   {
     id: 4,
     title: "Portfolio",
+    path: "/portfolio",
   },
 ];
 
@@ -47,65 +51,49 @@ export const ServicesContent = [
   },
 ];
 
-export const BannerLentaBlack=[
-    "HTML",
-    "CSS",
-    "TAILWIND CSS",
-    "SASS",
-    "JAVASCRIPT",
-    "Typescript",
-    "React Js"
-]
+export const BannerLentaBlack = [
+  "HTML",
+  "CSS",
+  "TAILWIND CSS",
+  "SASS",
+  "JAVASCRIPT",
+  "TYPESCRIPT",
+  "REACT.JS",
+];
 
 export const BannerLentaText = [
   "UI/UX",
   "Reality",
   "Code",
- "Creative Design",
+  "Creative Design",
   "UI/UX",
   "Reality",
   "Code",
-    "Creative Design",
-]
+  "Creative Design",
+];
 
-export const PortfiloProducts=[
+export const PortfiloProducts = [
   {
-    id:1,
-    image:"/image/shopco.png",
-    title:"E-Commerce Website Template",
-    skills:[
-      "HTML",
-      "Css",
-      "Sass",
-      "JavaScript",
-      "React Js"
-    ],
-    href:"https://69f32388d0b19ad802fd0b1c--adorable-pony-db7ad5.netlify.app/"
+    id: 1,
+    image: "/image/shopco.png",
+    title: "E-Commerce Website Template",
+    skills: ["HTML", "CSS", "Sass", "JavaScript", "React.js"],
+    href: "https://69f32388d0b19ad802fd0b1c--adorable-pony-db7ad5.netlify.app/",
   },
   {
-    id:2,
-    image:"/image/yourbank.png",
-    title:"Bank Website Template",
-    skills:[
-      "HTML",
-      "Css",
-      "Sass",
-      "JavaScript",
-      
-    ],
-    href:"https://your-bank-sigma.vercel.app/"
+    id: 2,
+    image: "/image/avtoMarket.png",
+    title: "Avto Market Website Template",
+    skills: ["HTML", "CSS", "Sass", "React.js", "TypeScript"],
+    href: "https://github.com/Jalolbekdev/AvtoDokonFn",
   },
   {
-    id:3,
-    image:"/image/pizzashop.png",
-    title:" PizzaShop Website Template",
-    skills:[
-      "HTML",
-      "Css",
-      "Sass",
-      "JavaScript",
-      
-    ],
-    href:"https://pizzashop-alpha-one.vercel.app/"
+    id: 3,
+    image: "/image/turtkul-setkauz.jfif",
+    title: "Turtkul-setka.uz Website Template",
+    skills: ["HTML", "CSS", "Tailwind Css", "React.js", "TypeScript"],
+    href: "https://turtkul-setka.vercel.app/",
   },
-]
+];
+
+export const PortfolioProducts = PortfiloProducts;
