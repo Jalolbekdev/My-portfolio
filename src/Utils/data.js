@@ -94,6 +94,20 @@ export const PortfiloProducts = [
     skills: ["HTML", "CSS", "Tailwind Css", "React.js", "TypeScript"],
     href: "https://turtkul-setka.vercel.app/",
   },
+  {
+    id: 4,
+    image: "/image/salesdesk.jpg",
+    title: "SalesDesk — Sales & Debt Management System",
+    skills: ["React.js", "Tailwind CSS", "AI-Assisted", "Dashboard"],
+    href: "https://salesdeck-fawn.vercel.app/dashboard",
+  },
+  {
+    id: 5,
+    image: "/image/velopay.jpg",
+    title: "VeloPay — Digital Wallet Platform",
+    skills: ["FinTech", "React.js", "Lovable", "AI-Assisted"],
+    href: "https://velo-wallet-flow.lovable.app/profile",
+  },
 ];
 
 export const PortfolioProducts = PortfiloProducts;
